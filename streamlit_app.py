@@ -15,7 +15,7 @@ h1 { color: #6a1b9a; text-align: center; }
 
 st.title("FASTA ANALYZER")
 
-# --- Helper Functions - Same Logic as EXE ---
+# --- Helper Functions ---
 def parse_fasta(text):
     seqs = {}
     name = None
@@ -135,13 +135,13 @@ elif choice == "Graphs":
         seq = st.session_state.seqs[name]
         length, c, gc, at = analyze_seq(seq)
         st.write("Nucleotide Composition")
-        fig, ax = plt.subplots(figsize=(4,1))
+        fig, ax = plt.subplots(figsize=(5,2))
         ax.bar(["A", "T", "G", "C"], [c.get('A',0), c.get('T',0), c.get('G',0), c.get('C',0)], color=["#6a1b9a", "#ab47bc", "#7e57c2", "#ce93d8"])
         ax.set_xticklabels(["A", "T", "G", "C"], rotation=0, ha="center")
         st.pyplot(fig)
 
         st.write("GC vs AT %")
-        fig2, ax2 = plt.subplots(figsize=(4,1))
+        fig2, ax2 = plt.subplots(figsize=(5,2))
         ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
         ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
         st.pyplot(fig2)
