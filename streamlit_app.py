@@ -147,7 +147,7 @@ elif choice == "Graphs":
         st.pyplot(fig2)
       
 # 6. EXPORT REPORT
-elif choice == "Export Report: "
+elif choice == "Export Report":
     st.subheader("Export Report")
     if not st.session_state.seqs:
         st.warning("No data to export. First Add or Upload.")
