@@ -44,7 +44,7 @@ if "seqs" not in st.session_state:
     st.session_state.seqs = {}
 
 # --- Sidebar = Same Buttons as EXE ---
-st.sidebar.title("Menu - Like EXE")
+st.sidebar.title("Menu")
 choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare Two", "Graphs", "Export Report"])
 
 # 1. ADD SEQUENCE
