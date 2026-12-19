@@ -140,13 +140,12 @@ elif choice == "Graphs":
         ax.set_xticklabels(["A", "T", "G", "C"], rotation=0, ha="center")
         st.pyplot(fig)
 
-st.write("GC vs AT %")
-fig2, ax2 = plt.subplots()
-ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
-ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
-st.pyplot(fig2)
+        st.write("GC vs AT %")
+        fig2, ax2 = plt.subplots()
+        ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
+        ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
+        st.pyplot(fig2)
       
-
 # 6. EXPORT REPORT
 elif choice == "Export Report: "
     st.subheader("Export Report")
