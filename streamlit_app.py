@@ -134,7 +134,7 @@ elif choice == "Find Motifs":
       name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()))
       seq = st.session_state.seqs[name]
 motif = st.text_input("Enter Motif (e.g. ATG, TATA, AAAA)").upper()
-        if st.button("Find Motif"):
+   if st.button("Find Motif"):
             if not motif:
                 st.warning("Please enter a Motif first")
             else:
