@@ -1,5 +1,6 @@
 import streamlit as st
 import io
+from collections import Counter
 
 # --- Same Purple Theme like your EXE ---
 st.set_page_config(page_title="🧬FASTA ANALYZER", layout="wide")
