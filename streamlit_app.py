@@ -92,8 +92,8 @@ elif choice == "Analyze":
             st.divider()
 
 # 4. COMPARE TWO
-elif choice == "Compare Two":
-    st.subheader("Compare Two")
+elif choice == "Compare two Sequence":
+    st.subheader("Compare two Sequence")
     if len(st.session_state.seqs) < 2:
         st.warning("You need at least 2 sequences. First Add or Upload them.")
         s1 = st.text_area("Sequence 1", height=100)
