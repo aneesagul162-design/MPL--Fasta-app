@@ -13,7 +13,7 @@ h1 { color: #6a1b9a; text-align: center; }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("FASTA ANALYZER")
+st.title("🧬FASTA ANALYZER")
 
 # --- Helper Functions ---
 def parse_fasta(text):
