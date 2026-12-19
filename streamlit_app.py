@@ -126,13 +126,14 @@ elif choice == "Compare two Sequence":
             st.success(f"Similarity: {sim:.2f}%")
             
 #4.5 Find Motif
-elif choice == "Find Motif":
-  st.subheader("Find Motif")
+elif choice == "Find Motifs":
+  st.subheader("Find Motifs")
   if not st.session_state.seqs:
       st.warning("First Add or Upload a sequence")
   else:
       name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()))
       seq = st.session_state.seqs[name]
+      
 # 5. GRAPHS
 elif choice == "Graphs":
     st.subheader("Graphs")
