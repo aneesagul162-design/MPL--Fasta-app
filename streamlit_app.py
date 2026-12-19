@@ -1,4 +1,20 @@
 import streamlit as st
+st.set_page_config(page_title="FASTA Analyzer", page_icon="🧬", layout="centered")
+
+st.markdown("""
+<style>
+    .main { background-color: #f0f7ff; }
+    h1 { color: #1a73e8; text-align: center; }
+    .stButton>button { background-color: #1a73e8; color: white; border-radius: 12px; padding: 10px 25px; font-size: 16px; border: none; }
+    .stButton>button:hover { background-color: #0d47a1; color: white; }
+    .stTextArea textarea { border-radius: 12px; border: 2px solid #1a73e8; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("# 🧬 FASTA ANALYZER")
+st.markdown("### ✨ DNA & RNA Sequence Analyzer - Made for MPL Project")
+st.markdown("---")
+st.info("👇 Paste your FASTA sequence below and press Analyze")
 from collections import Counter
 import io
 
