@@ -46,7 +46,7 @@ if "seqs" not in st.session_state:
 
 # --- Sidebar = Same Buttons as EXE ---
 st.sidebar.title("Menu")
-choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare Two", "Graphs", "Export Report"])
+choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "Graphs", "Export Report"])
 
 # 1. ADD SEQUENCE
 if choice == "Add Sequence":
@@ -124,7 +124,15 @@ elif choice == "Compare Two":
             matches = sum(1 for a,b in zip(seq1, seq2) if a==b)
             sim = matches/min(l1,l2)*100 if min(l1,l2)>0 else 0
             st.success(f"Similarity: {sim:.2f}%")
-
+            
+#4.5 Find Motif
+elif choice == "Find Motif":
+  st.subheader("Find Motif")
+  if not st.session_state.seqs:
+      st.warning("First Add or Upload a sequence")
+  else:
+      name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()))
+      seq = st.session_state.seqs[name]
 # 5. GRAPHS
 elif choice == "Graphs":
     st.subheader("Graphs")
