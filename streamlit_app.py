@@ -1,6 +1,7 @@
 import streamlit as st
 import io
 from collections import Counter
+import matplotlib.pyplot as plt
 
 # --- Same Purple Theme like your EXE ---
 st.set_page_config(page_title="🧬FASTA ANALYZER", layout="wide")
@@ -134,9 +135,17 @@ elif choice == "Graphs":
         seq = st.session_state.seqs[name]
         length, c, gc, at = analyze_seq(seq)
         st.write("Nucleotide Composition")
-        st.bar_chart({"A": c.get('A',0), "T": c.get('T',0), "G": c.get('G',0), "C": c.get('C',0)})
-        st.write("GC vs AT %")
-        st.bar_chart({"GC %": round(gc,2), "AT %": round(at,2)})
+        fig, ax = plt.subplots()
+        ax.bar(["A", "T", "G", "C"], [c.get('A',0), c.get('T',0), c.get('G',0), c.get('C',0)], color=["#6a1b9a", "#ab47bc", "#7e57c2", "#ce93d8"])
+        ax.set_xticklabels(["A", "T", "G", "C"], rotation=0, ha="center")
+        st.pyplot(fig)
+
+st.write("GC vs AT %")
+fig2, ax2 = plt.subplots()
+ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
+ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
+st.pyplot(fig2)
+      
 
 # 6. EXPORT REPORT
 elif choice == "Export Report":
