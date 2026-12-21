@@ -142,18 +142,18 @@ elif choice == "Find Motifs":
          else:
            positions = []
            start = 0
-        while True:
-            idx = seq.find(motif, start)
-            if idx == -1:
+           while True:
+             idx = seq.find(motif, start)
+             if idx == -1:
                 break
-            positions.append(idx + 1)
-            start = idx + 1
-        if positions:
-           st.success(f"Motif '{motif}' found {len(positions)} times!")
-           st.write(f"Positions (1-based): {positions}")
-           st.write(f"Sequence Length: {len(seq)}")
-        else:
-           st.error(f"Motif '{motif}' not found in this sequence")
+             positions.append(idx + 1)
+             start = idx + 1
+           if positions:
+             st.success(f"Motif '{motif}' found {len(positions)} times!")
+             st.write(f"Positions (1-based): {positions}")
+             st.write(f"Sequence Length: {len(seq)}")
+           else:
+             st.error(f"Motif '{motif}' not found in this sequence")
             
 # 4.6 DNA TOOLS - Complement, Transcribe, Translate
 elif choice == "DNA Tools":
