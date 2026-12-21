@@ -135,8 +135,10 @@ elif choice == "Find Motifs":
       seq = st.session_state.seqs[name]
 motif = st.text_input("Enter Motif (e.g. ATG, TATA, AAAA)").upper()
 if st.button("Find Motif"):
-    if not motif:
-       st.warning("Please enter a Motif first")
+    if not seq:
+       st.warning("Please enter the FASTA sequence first")
+    elif not motif:
+       st.warning("Enter Motif, e.g, ATG")
     else:
         positions = []
         start = 0
