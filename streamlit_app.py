@@ -46,7 +46,7 @@ if "seqs" not in st.session_state:
 
 # --- Sidebar = Same Buttons as EXE ---
 st.sidebar.title("Menu")
-choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "Graphs", "Export Report"])
+choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "DNA Tools ", "Graphs", "Export Report"])
 
 # 1. ADD SEQUENCE
 if choice == "Add Sequence":
@@ -152,6 +152,63 @@ if st.button("Find Motif"):
            st.write(f"Sequence Length: {len(seq)}")
         else:
            st.error(f"Motif '{motif}' not found in this sequence")
+            
+# 4.6 DNA TOOLS - Complement, Transcribe, Translate
+elif choice == "DNA Tools":
+    st.subheader("DNA Tools - Complement, RNA, Protein")
+    if not st.session_state.seqs:
+        st.warning("First Add or Upload a sequence")
+    else:
+        name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()))
+        seq = st.session_state.seqs[name].upper()
+        st.write(f"Original DNA: {seq}")
+
+        # Validate
+        valid = set("ATGC")
+        if set(seq) - valid:
+            st.error("Invalid Sequence! Only A, T, G, C allowed.")
+        else:
+            # 1. Complement
+            comp_map = {"A": "T", "T": "A", "G": "C", "C": "G"}
+            comp = "".join(comp_map[b] for b in seq)
+            st.write(f"**Complement:** {comp}")
+
+            # 2. Reverse Complement
+            rev_comp = comp[::-1]
+            st.write(f"**Reverse Complement:** {rev_comp}")
+
+            # 3. Transcribe DNA to RNA
+            rna = seq.replace("T", "U")
+            st.write(f"**RNA (Transcribed):** {rna}")
+
+            # 4. Translate DNA to Protein
+            codon_table = {
+                'TTT':'F','TTC':'F','TTA':'L','TTG':'L','CTT':'L','CTC':'L','CTA':'L','CTG':'L',
+                'ATT':'I','ATC':'I','ATA':'I','ATG':'M','GTT':'V','GTC':'V','GTA':'V','GTG':'V',
+                'TCT':'S','TCC':'S','TCA':'S','TCG':'S','CCT':'P','CCC':'P','CCA':'P','CCG':'P',
+                'ACT':'T','ACC':'T','ACA':'T','ACG':'T','GCT':'A','GCC':'A','GCA':'A','GCG':'A',
+                'TAT':'Y','TAC':'Y','TAA':'*','TAG':'*','CAT':'H','CAC':'H','CAA':'Q','CAG':'Q',
+                'AAT':'N','AAC':'N','AAA':'K','AAG':'K','GAT':'D','GAC':'D','GAA':'E','GAG':'E',
+                'TGT':'C','TGC':'C','TGA':'*','TGG':'W','CGT':'R','CGC':'R','CGA':'R','CGG':'R',
+                'AGT':'S','AGC':'S','AGA':'R','AGG':'R','GGT':'G','GGC':'G','GGA':'G','GGG':'G'
+            }
+            protein = ""
+            for i in range(0, len(seq)-2, 3):
+                codon = seq[i:i+3]
+                protein += codon_table.get(codon, "?")
+            st.write(f"**Protein (Translated):** {protein}")
+
+            # 5. Start and Stop Codons
+            start_pos = []
+            stop_pos = []
+            for i in range(0, len(seq)-2):
+                codon = seq[i:i+3]
+                if codon == "ATG":
+                    start_pos.append(i+1)
+                if codon in ["TAA", "TAG", "TGA"]:
+                    stop_pos.append(i+1)
+            st.write(f"**Start Codon ATG at positions:** {start_pos if start_pos else 'Not Found'}")
+            st.write(f"**Stop Codons TAA/TAG/TGA at positions:** {stop_pos if stop_pos else 'Not Found'}")
                     
 # 5. GRAPHS
 elif choice == "Graphs":
