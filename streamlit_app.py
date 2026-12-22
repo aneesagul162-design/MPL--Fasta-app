@@ -161,17 +161,19 @@ elif choice == "DNA Tools":
     if not st.session_state.seqs:
         st.warning("First Add Sequence or Upload FASTA")
     else:
-        name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()))
+        name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()), key="dna_tool_seq")
         seq = st.session_state.seqs[name]
-        tool = st.selectbox("Select Tool", ["Reverse Complement", "Transcription (DNA to RNA)", "Translation (DNA to Protein)", "GC Content"])
+        tool = st.selectbox("Choose Tool", ["Reverse Complement", "Transcription (DNA to RNA)", "Translation (DNA to Protein)", "GC Content"], key="dna_tool_choice")
 
         if tool == "Reverse Complement":
             comp = seq.translate(str.maketrans("ATGC", "TACG"))
             rev_comp = comp[::-1]
             st.text_area("Reverse Complement", rev_comp)
+
         elif tool == "Transcription (DNA to RNA)":
             rna = seq.replace("T", "U")
             st.text_area("RNA Sequence", rna)
+
         elif tool == "Translation (DNA to Protein)":
             codon_table = {
                 'TTT':'F','TTC':'F','TTA':'L','TTG':'L',
@@ -195,8 +197,9 @@ elif choice == "DNA Tools":
             for i in range(0, len(seq)-2, 3):
                 protein += codon_table.get(seq[i:i+3], "?")
             st.text_area("Protein Sequence", protein)
+
         elif tool == "GC Content":
-            gc = (seq.count("G") + seq.count("C")) / len(seq) * 100 if len(seq) > 0 else 0
+            gc = (seq.count("G") + seq.count("C")) / len(seq) * 100
             st.write(f"GC Content: {gc:.2f}%")
                     
 # 5. GRAPHS
