@@ -46,7 +46,7 @@ if "seqs" not in st.session_state:
 
 # --- Sidebar = Same Buttons as EXE ---
 st.sidebar.title("Menu")
-choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "Graphs", "DNA Tools",  "Export Report"])
+choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "DNA Tools", "Graphs", "Export Report"])
 
 # 1. ADD SEQUENCE
 if choice == "Add Sequence":
@@ -154,29 +154,8 @@ elif choice == "Find Motifs":
              st.write(f"Sequence Length: {len(seq)}")
            else:
              st.error(f"Motif '{motif}' not found in this sequence")
-                    
-# 5. GRAPHS
-elif choice == "Graphs":
-    st.subheader("Graphs")
-    if not st.session_state.seqs:
-        st.warning("First Add or Upload a sequence")
-    else:
-        name = st.selectbox("Select Sequence for Graph", list(st.session_state.seqs.keys()))
-        seq = st.session_state.seqs[name]
-        length, c, gc, at = analyze_seq(seq)
-        st.write("Nucleotide Composition")
-        fig, ax = plt.subplots(figsize=(5,2))
-        ax.bar(["A", "T", "G", "C"], [c.get('A',0), c.get('T',0), c.get('G',0), c.get('C',0)], color=["#6a1b9a", "#ab47bc", "#7e57c2", "#ce93d8"])
-        ax.set_xticklabels(["A", "T", "G", "C"], rotation=0, ha="center")
-        st.pyplot(fig)
 
-        st.write("GC vs AT %")
-        fig2, ax2 = plt.subplots(figsize=(5,2))
-        ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
-        ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
-        st.pyplot(fig2)
-        
-# 6. DNA TOOLS 
+# 5. DNA TOOLS 
 if choice == "DNA Tools":
     st.subheader("DNA Tools")
     if not st.session_state.seqs:
@@ -199,7 +178,27 @@ if choice == "DNA Tools":
         elif tool == "GC Content":
             gc = (seq.count("G") + seq.count("C")) / len(seq) * 100
             st.write(f"GC Content: {gc:.2f}%")
-      
+# 6. GRAPHS
+elif choice == "Graphs":
+    st.subheader("Graphs")
+    if not st.session_state.seqs:
+        st.warning("First Add or Upload a sequence")
+    else:
+        name = st.selectbox("Select Sequence for Graph", list(st.session_state.seqs.keys()))
+        seq = st.session_state.seqs[name]
+        length, c, gc, at = analyze_seq(seq)
+        st.write("Nucleotide Composition")
+        fig, ax = plt.subplots(figsize=(5,2))
+        ax.bar(["A", "T", "G", "C"], [c.get('A',0), c.get('T',0), c.get('G',0), c.get('C',0)], color=["#6a1b9a", "#ab47bc", "#7e57c2", "#ce93d8"])
+        ax.set_xticklabels(["A", "T", "G", "C"], rotation=0, ha="center")
+        st.pyplot(fig)
+
+        st.write("GC vs AT %")
+        fig2, ax2 = plt.subplots(figsize=(5,2))
+        ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
+        ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
+        st.pyplot(fig2)
+       
 # 7. EXPORT REPORT
 elif choice == "Export Report":
     st.subheader("Export Report")
