@@ -46,7 +46,7 @@ if "seqs" not in st.session_state:
 
 # --- Sidebar = Same Buttons as EXE ---
 st.sidebar.title("Menu")
-choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "DNA Tools ", "Graphs", "Export Report"])
+choice = st.sidebar.radio("Select Option", ["Add Sequence", "Upload FASTA", "Analyze", "Compare two Sequence", "Find Motifs", "Graphs", "DNA Tools",  "Export Report"])
 
 # 1. ADD SEQUENCE
 if choice == "Add Sequence":
@@ -154,53 +154,6 @@ elif choice == "Find Motifs":
              st.write(f"Sequence Length: {len(seq)}")
            else:
              st.error(f"Motif '{motif}' not found in this sequence")
-            
-# 4.6 DNA TOOLS - Complement, Transcribe, Translate
-elif choice == "DNA Tools":
-    st.subheader("DNA Tools")
-    if not st.session_state.seqs:
-        st.warning("First Add Sequence or Upload FASTA")
-    else:
-        name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()), key="dna_tool_seq")
-        seq = st.session_state.seqs[name]
-        tool = st.selectbox("Choose Tool", ["Reverse Complement", "Transcription (DNA to RNA)", "Translation (DNA to Protein)", "GC Content"], key="dna_tool_choice")
-
-        if tool == "Reverse Complement":
-            comp = seq.translate(str.maketrans("ATGC", "TACG"))
-            rev_comp = comp[::-1]
-            st.text_area("Reverse Complement", rev_comp)
-
-        elif tool == "Transcription (DNA to RNA)":
-            rna = seq.replace("T", "U")
-            st.text_area("RNA Sequence", rna)
-
-        elif tool == "Translation (DNA to Protein)":
-            codon_table = {
-                'TTT':'F','TTC':'F','TTA':'L','TTG':'L',
-                'CTT':'L','CTC':'L','CTA':'L','CTG':'L',
-                'ATT':'I','ATC':'I','ATA':'I','ATG':'M',
-                'GTT':'V','GTC':'V','GTA':'V','GTG':'V',
-                'TCT':'S','TCC':'S','TCA':'S','TCG':'S',
-                'CCT':'P','CCC':'P','CCA':'P','CCG':'P',
-                'ACT':'T','ACC':'T','ACA':'T','ACG':'T',
-                'GCT':'A','GCC':'A','GCA':'A','GCG':'A',
-                'TAT':'Y','TAC':'Y','TAA':'*','TAG':'*',
-                'CAT':'H','CAC':'H','CAA':'Q','CAG':'Q',
-                'AAT':'N','AAC':'N','AAA':'K','AAG':'K',
-                'GAT':'D','GAC':'D','GAA':'E','GAG':'E',
-                'TGT':'C','TGC':'C','TGA':'*','TGG':'W',
-                'CGT':'R','CGC':'R','CGA':'R','CGG':'R',
-                'AGT':'S','AGC':'S','AGA':'R','AGG':'R',
-                'GGT':'G','GGC':'G','GGA':'G','GGG':'G'
-            }
-            protein = ""
-            for i in range(0, len(seq)-2, 3):
-                protein += codon_table.get(seq[i:i+3], "?")
-            st.text_area("Protein Sequence", protein)
-
-        elif tool == "GC Content":
-            gc = (seq.count("G") + seq.count("C")) / len(seq) * 100
-            st.write(f"GC Content: {gc:.2f}%")
                     
 # 5. GRAPHS
 elif choice == "Graphs":
@@ -222,8 +175,32 @@ elif choice == "Graphs":
         ax2.bar(["GC %", "AT %"], [round(gc,2), round(at,2)], color=["#6a1b9a", "#ab47bc"])
         ax2.set_xticklabels(["GC %", "AT %"], rotation=0, ha="center")
         st.pyplot(fig2)
+        
+# 6. DNA TOOLS 
+if choice == "DNA Tools":
+    st.subheader("DNA Tools")
+    if not st.session_state.seqs:
+        st.warning("First Add Sequence or Upload FASTA")
+    else:
+        name = st.selectbox("Select Sequence", list(st.session_state.seqs.keys()), key="dna_tool_seq2")
+        seq = st.session_state.seqs[name]
+        tool = st.selectbox("Choose Tool", ["Reverse Complement", "Transcription (DNA to RNA)", "Translation (DNA to Protein)", "GC Content"], key="dna_tool_choice2")
+        if tool == "Reverse Complement":
+            comp = seq.translate(str.maketrans("ATGC", "TACG"))
+            st.text_area("Reverse Complement", comp[::-1])
+        elif tool == "Transcription (DNA to RNA)":
+            st.text_area("RNA Sequence", seq.replace("T", "U"))
+        elif tool == "Translation (DNA to Protein)":
+            codon_table = {'TTT':'F','TTC':'F','TTA':'L','TTG':'L','CTT':'L','CTC':'L','CTA':'L','CTG':'L','ATT':'I','ATC':'I','ATA':'I','ATG':'M','GTT':'V','GTC':'V','GTA':'V','GTG':'V','TCT':'S','TCC':'S','TCA':'S','TCG':'S','CCT':'P','CCC':'P','CCA':'P','CCG':'P','ACT':'T','ACC':'T','ACA':'T','ACG':'T','GCT':'A','GCC':'A','GCA':'A','GCG':'A','TAT':'Y','TAC':'Y','TAA':'*','TAG':'*','CAT':'H','CAC':'H','CAA':'Q','CAG':'Q','AAT':'N','AAC':'N','AAA':'K','AAG':'K','GAT':'D','GAC':'D','GAA':'E','GAG':'E','TGT':'C','TGC':'C','TGA':'*','TGG':'W','CGT':'R','CGC':'R','CGA':'R','CGG':'R','AGT':'S','AGC':'S','AGA':'R','AGG':'R','GGT':'G','GGC':'G','GGA':'G','GGG':'G'}
+            protein = ""
+            for i in range(0, len(seq)-2, 3):
+                protein += codon_table.get(seq[i:i+3], "?")
+            st.text_area("Protein Sequence", protein)
+        elif tool == "GC Content":
+            gc = (seq.count("G") + seq.count("C")) / len(seq) * 100
+            st.write(f"GC Content: {gc:.2f}%")
       
-# 6. EXPORT REPORT
+# 7. EXPORT REPORT
 elif choice == "Export Report":
     st.subheader("Export Report")
     if not st.session_state.seqs:
