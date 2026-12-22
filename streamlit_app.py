@@ -157,7 +157,7 @@ elif choice == "Find Motifs":
             
 # 4.6 DNA TOOLS - Complement, Transcribe, Translate
 elif choice == "DNA Tools":
-    st.subheader("🧬 DNA Tools")
+    st.subheader("DNA Tools")
     if not st.session_state.seqs:
         st.warning("First Add Sequence or Upload FASTA")
     else:
