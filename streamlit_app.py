@@ -54,7 +54,7 @@ if choice == "Add Sequence":
     name = st.text_input("Sequence Name (e.g. seq1 Human Gene)")
     seq = st.text_area("Paste Sequence Here (A,T,G,C)", height=150)
     if st.button("Save Sequence"):
-    if name and seq:
+        if name and seq:
         clean_seq = seq.upper().replace("\n","").replace(" ","")
         invalid = set(clean_seq) - set("ATGC")
         if invalid:
@@ -64,8 +64,6 @@ if choice == "Add Sequence":
             st.success(f"Saved: {name}")
     else:
         st.warning("Please write Name and Sequence both")
-        else:
-            st.warning("Please write Name and Sequence both")
     if st.session_state.seqs:
         st.write("Saved Sequences:", list(st.session_state.seqs.keys()))
 
